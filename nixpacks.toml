@@ -1,0 +1,15 @@
+[phases.setup]
+nixPkgs = ["nodejs-18_x", "maven"]
+
+[phases.install]
+cmds = [
+  "cd frontend && npm install",
+  "cd frontend && npm run build",
+  "mkdir -p backend/src/main/resources/static",
+  "cp -r frontend/dist/* backend/src/main/resources/static/",
+  "cd backend && mvn clean package -DskipTests"
+]
+
+[start]
+cmd = "cd backend && java -jar target/backend-0.0.1-SNAPSHOT.jar"
+
